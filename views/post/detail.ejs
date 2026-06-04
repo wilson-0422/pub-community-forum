@@ -1,0 +1,62 @@
+<% layout('layouts/main') -%>
+<% title = post.title %>
+
+<div style="display: flex; gap: 2rem;">
+  <div style="flex: 3;">
+    <div class="card">
+      <h1><%= post.title %></h1>
+      <div class="post-meta">
+        <span>作者: <%= author?.username || '未知' %></span>
+        <span style="margin-left: 1rem;">分类: <span class="category-tag" style="background: #1890ff;"><%= categories.find(c => c.id === post.category_id)?.name || '未分类' %></span></span>
+        <span style="margin-left: 1rem;">发布时间: <%= post.created_at %></span>
+      </div>
+      <div style="margin-top: 1.5rem; line-height: 1.8;">
+        <%= post.content %>
+      </div>
+      <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid #eee;">
+        <a href="/posts/<%= post.id %>/edit" class="btn btn-primary">编辑文章</a>
+        <form action="/posts/<%= post.id %>/delete" method="POST" style="display: inline; margin-left: 1rem;">
+          <button type="submit" class="btn btn-danger" onclick="return confirm('确定删除这篇文章吗？')">删除文章</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 2rem;">
+      <h3>评论 (<%= comments.length %>)</h3>
+      <form action="/posts/<%= post.id %>/comments" method="POST" style="margin-top: 1rem;">
+        <div class="form-group">
+          <textarea name="content" placeholder="写下你的评论..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">发表评论</button>
+      </form>
+      
+      <div style="margin-top: 1.5rem;">
+        <% if (comments.length === 0) { %>
+          <p style="color: #999;">暂无评论，快来发表第一条评论吧！</p>
+        <% } %>
+        <% comments.forEach(comment => { %>
+          <div class="comment">
+            <p style="font-weight: bold;"><%= comment.author?.username || '未知' %> - <%= comment.created_at %></p>
+            <p><%= comment.content %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+  
+  <div style="flex: 1;">
+    <div class="card">
+      <h3>分类导航</h3>
+      <ul style="list-style: none; margin-top: 1rem;">
+        <li><a href="/" style="display: block; padding: 0.5rem; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">全部文章</a></li>
+        <% categories.forEach(cat => { %>
+          <li>
+            <a href="/?category=<%= cat.id %>" style="display: block; padding: 0.5rem; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">
+              <span class="category-tag" style="background: <%= cat.color %>;"><%= cat.name %></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</div>

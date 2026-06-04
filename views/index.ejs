@@ -1,0 +1,40 @@
+<% layout('layouts/main') -%>
+<% title = '社区论坛 - 首页' %>
+
+<div style="display: flex; gap: 2rem;">
+  <div style="flex: 3;">
+    <h2>最新文章</h2>
+    <% if (posts.length === 0) { %>
+      <div class="card" style="text-align: center; color: #999;">
+        暂无文章，快来发布第一篇吧！
+      </div>
+    <% } %>
+    <% posts.forEach(post => { %>
+      <div class="card">
+        <h3 class="post-title"><a href="/posts/<%= post.id %>" style="color: #333; text-decoration: none;"><%= post.title %></a></h3>
+        <p style="color: #666; margin: 0.5rem 0;"><%= post.content.substring(0, 100) %>...</p>
+        <div class="post-meta">
+          <span>分类: <span class="category-tag" style="background: #1890ff;"><%= categories.find(c => c.id === post.category_id)?.name || '未分类' %></span></span>
+          <span style="margin-left: 1rem;">阅读: <%= post.view_count %></span>
+          <span style="margin-left: 1rem;">点赞: <%= post.like_count %></span>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+  
+  <div style="flex: 1;">
+    <div class="card">
+      <h3>分类导航</h3>
+      <ul style="list-style: none; margin-top: 1rem;">
+        <li><a href="/" style="display: block; padding: 0.5rem; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">全部文章</a></li>
+        <% categories.forEach(cat => { %>
+          <li>
+            <a href="/?category=<%= cat.id %>" style="display: block; padding: 0.5rem; color: #333; text-decoration: none; border-bottom: 1px solid #eee;">
+              <span class="category-tag" style="background: <%= cat.color %>;"><%= cat.name %></span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+</div>
